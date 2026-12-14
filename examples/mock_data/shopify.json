@@ -1,0 +1,48 @@
+{
+  "products": [
+    {
+      "id": 1111111111,
+      "title": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+      "handle": "sony-wh-1000xm5",
+      "vendor": "Sony",
+      "product_type": "Audio",
+      "tags": ["audio", "headphones", "noise-cancelling"],
+      "variants": [
+        {"id": 4000000001, "sku": "SON-WH1000XM5-BLK", "barcode": "4905520490182", "price": "349.99", "compare_at_price": "399.99", "available": true}
+      ]
+    },
+    {
+      "id": 1111111112,
+      "title": "Apple AirPods Pro (2nd Generation) with MagSafe Case",
+      "handle": "apple-airpods-pro-2",
+      "vendor": "Apple",
+      "product_type": "Audio",
+      "tags": ["audio", "earbuds"],
+      "variants": [
+        {"id": 4000000002, "sku": "APL-MTJV3AM-A", "barcode": "0195949498669", "price": "249.00", "compare_at_price": "279.00", "available": false}
+      ]
+    },
+    {
+      "id": 1111111113,
+      "title": "Samsung Galaxy Watch 6 44mm Bluetooth Smartwatch",
+      "handle": "samsung-galaxy-watch-6-44mm",
+      "vendor": "Samsung",
+      "product_type": "Wearables",
+      "tags": ["wearables", "smartwatch"],
+      "variants": [
+        {"id": 4000000003, "sku": "SAM-GW6-44MM-BLK", "barcode": "8806095123456", "price": "299.99", "compare_at_price": "329.99", "available": true}
+      ]
+    },
+    {
+      "id": 1111111114,
+      "title": "Logitech MX Master 3S Wireless Performance Mouse",
+      "handle": "logitech-mx-master-3s",
+      "vendor": "Logitech",
+      "product_type": "Accessories",
+      "tags": ["accessories", "mouse"],
+      "variants": [
+        {"id": 4000000004, "sku": "LOG-MXMASTER3S", "barcode": "0097855157637", "price": "99.99", "compare_at_price": "109.99", "available": true}
+      ]
+    }
+  ]
+}

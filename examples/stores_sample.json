@@ -1,0 +1,25 @@
+{
+  "stores": [
+    {
+      "store_id": "my-shopify-store",
+      "name": "My Shopify Store",
+      "platform": "shopify",
+      "base_url": "https://your-store.myshopify.com",
+      "currency": "USD"
+    },
+    {
+      "store_id": "my-woo-store",
+      "name": "My WooCommerce Store",
+      "platform": "woocommerce",
+      "base_url": "https://www.your-woo-store.com",
+      "currency": "USD"
+    },
+    {
+      "store_id": "my-vtex-store",
+      "name": "My VTEX Store",
+      "platform": "vtex",
+      "base_url": "https://www.your-vtex-store.com.br",
+      "currency": "USD"
+    }
+  ]
+}

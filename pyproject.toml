@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecommerce-sku-intel"
+version = "0.1.0"
+description = "Open-source CLI for e-commerce competitive intelligence across Shopify, WooCommerce, and VTEX — public catalog extraction, SKU/MPN/EAN normalization, SQLite historical snapshots, cross-store price-gap and stockout detection, and formatted Excel executive reporting."
+readme = "README.md"
+license = "MIT"
+authors = [
+  { name = "Iver Santiago Rincon Prada" },
+]
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0",
+  "requests>=2.31",
+  "openpyxl>=3.1",
+]
+keywords = ["ecommerce", "sku", "price-intelligence", "shopify", "woocommerce", "vtex", "pandas", "sqlite"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+ecommerce-sku-intel = "ecommerce_sku_intel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

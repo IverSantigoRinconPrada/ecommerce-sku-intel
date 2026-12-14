@@ -1,0 +1,76 @@
+[
+  {
+    "id": 21001,
+    "name": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+    "slug": "sony-wh-1000xm5",
+    "sku": "SON-WH1000XM5-BLK",
+    "price": "32900",
+    "regular_price": "34900",
+    "on_sale": true,
+    "currency_code": "USD",
+    "currency_minor_unit": 2,
+    "is_in_stock": true,
+    "stock_status": "instock",
+    "permalink": "https://demo-woo.example.com/product/sony-wh-1000xm5/",
+    "attributes": [
+      {"name": "Brand", "options": ["Sony"]},
+      {"name": "EAN", "options": ["4905520490182"]},
+      {"name": "MPN", "options": ["WH-1000XM5"]}
+    ]
+  },
+  {
+    "id": 21002,
+    "name": "Apple AirPods Pro (2nd Generation) with MagSafe Case",
+    "slug": "apple-airpods-pro-2",
+    "sku": "APL-MTJV3AM-A",
+    "price": "23900",
+    "regular_price": "24900",
+    "on_sale": true,
+    "currency_code": "USD",
+    "currency_minor_unit": 2,
+    "is_in_stock": true,
+    "stock_status": "instock",
+    "permalink": "https://demo-woo.example.com/product/apple-airpods-pro-2/",
+    "attributes": [
+      {"name": "Brand", "options": ["Apple"]},
+      {"name": "EAN", "options": ["0195949498669"]},
+      {"name": "MPN", "options": ["MTJV3AM/A"]}
+    ]
+  },
+  {
+    "id": 21003,
+    "name": "Samsung Galaxy Watch 6 (44mm, Bluetooth)",
+    "slug": "samsung-galaxy-watch-6-44mm",
+    "sku": "SAM GW6 44MM BLK",
+    "price": "28900",
+    "regular_price": "29900",
+    "on_sale": true,
+    "currency_code": "USD",
+    "currency_minor_unit": 2,
+    "is_in_stock": true,
+    "stock_status": "instock",
+    "permalink": "https://demo-woo.example.com/product/samsung-galaxy-watch-6-44mm/",
+    "attributes": [
+      {"name": "Brand", "options": ["Samsung"]},
+      {"name": "MPN", "options": ["GW6-44MM-BT"]}
+    ]
+  },
+  {
+    "id": 21004,
+    "name": "Bose QuietComfort Ultra Earbuds",
+    "slug": "bose-quietcomfort-ultra-earbuds",
+    "sku": "BOSE-QCU-BLK",
+    "price": "27900",
+    "regular_price": "29900",
+    "on_sale": false,
+    "currency_code": "USD",
+    "currency_minor_unit": 2,
+    "is_in_stock": false,
+    "stock_status": "outofstock",
+    "permalink": "https://demo-woo.example.com/product/bose-quietcomfort-ultra-earbuds/",
+    "attributes": [
+      {"name": "Brand", "options": ["Bose"]},
+      {"name": "EAN", "options": ["0178177987654"]}
+    ]
+  }
+]
