@@ -58,7 +58,7 @@ flowchart LR
 ### Installation
 
 ```bash
-git clone https://github.com/<your-user>/ecommerce-sku-intel.git
+git clone https://github.com/IverSantigoRinconPrada/ecommerce-sku-intel.git
 cd ecommerce-sku-intel
 
 python -m venv .venv
