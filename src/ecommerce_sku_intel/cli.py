@@ -27,6 +27,7 @@ def _find_mock_dir(explicit: str | None = None) -> Path:
     candidates = []
     if explicit:
         candidates.append(Path(explicit))
+    candidates.append(Path(__file__).resolve().parent / "data" / "mock_data")
     candidates.append(Path("examples/mock_data"))
     candidates.append(Path(__file__).resolve().parents[2] / "examples" / "mock_data")
     candidates.append(Path(__file__).resolve().parents[1] / "mock_data")

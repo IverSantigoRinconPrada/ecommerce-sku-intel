@@ -1,0 +1,66 @@
+[
+  {
+    "productId": "31001",
+    "productName": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+    "brand": "Sony",
+    "linkText": "sony-wh-1000xm5",
+    "productReferenceCode": "WH-1000XM5",
+    "items": [
+      {
+        "itemId": "31001-a",
+        "ean": "4905520490182",
+        "sellers": [
+          {"sellerId": "vtex-seller-1", "commertialOffer": {"Price": 339.0, "ListPrice": 399.0, "AvailableQuantity": 5}}
+        ]
+      }
+    ]
+  },
+  {
+    "productId": "31002",
+    "productName": "Apple AirPods Pro (2nd Generation) with MagSafe Case",
+    "brand": "Apple",
+    "linkText": "apple-airpods-pro-2",
+    "productReferenceCode": "MTJV3AM/A",
+    "items": [
+      {
+        "itemId": "31002-a",
+        "ean": "0195949498669",
+        "sellers": [
+          {"sellerId": "vtex-seller-1", "commertialOffer": {"Price": 259.0, "ListPrice": 279.0, "AvailableQuantity": 3}}
+        ]
+      }
+    ]
+  },
+  {
+    "productId": "31003",
+    "productName": "Logitech MX Master 3S Wireless Performance Mouse",
+    "brand": "Logitech",
+    "linkText": "logitech-mx-master-3s",
+    "productReferenceCode": "910-006557",
+    "items": [
+      {
+        "itemId": "31003-a",
+        "ean": "0097855157637",
+        "sellers": [
+          {"sellerId": "vtex-seller-2", "commertialOffer": {"Price": 94.99, "ListPrice": 109.99, "AvailableQuantity": 0}}
+        ]
+      }
+    ]
+  },
+  {
+    "productId": "31004",
+    "productName": "Dell UltraSharp 27 4K USB-C Monitor U2724DE",
+    "brand": "Dell",
+    "linkText": "dell-ultrasharp-27-u2724de",
+    "productReferenceCode": "U2724DE",
+    "items": [
+      {
+        "itemId": "31004-a",
+        "ean": "0884116376543",
+        "sellers": [
+          {"sellerId": "vtex-seller-1", "commertialOffer": {"Price": 429.99, "ListPrice": 499.99, "AvailableQuantity": 2}}
+        ]
+      }
+    ]
+  }
+]

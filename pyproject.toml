@@ -38,6 +38,9 @@ ecommerce-sku-intel = "ecommerce_sku_intel.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+ecommerce_sku_intel = ["data/mock_data/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
