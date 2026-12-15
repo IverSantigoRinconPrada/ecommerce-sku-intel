@@ -36,7 +36,7 @@ def _format_workbook(path: Path) -> None:
         for col_idx, header in enumerate(headers, start=1):
             letter = get_column_letter(col_idx)
             max_len = len(str(header or ""))
-            for row in ws.iter_rows(min_row=2, max_col=col_idx, max_row=min(ws.max_row, 200)):
+            for row in ws.iter_rows(min_row=2, min_col=col_idx, max_col=col_idx, max_row=min(ws.max_row, 200)):
                 cell = row[0]
                 if cell.value is not None:
                     max_len = max(max_len, len(str(cell.value)))

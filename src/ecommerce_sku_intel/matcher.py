@@ -101,8 +101,12 @@ def normalize_brand(value: object) -> str:
 def normalize_currency(value: object, default: str = "") -> str:
     if value is None or str(value).strip() == "":
         return default.upper() if default else ""
-    text = re.sub(r"[^A-Za-z]", "", str(value)).upper()
-    symbols = {"$": "USD", "EUR": "EUR", "COP": "COP"}
+    # Symbols must be checked BEFORE stripping non-letters: "$" would become "".
+    raw = str(value).strip()
+    symbols = {"$": "USD", "€": "EUR", "EUR": "EUR", "COP": "COP"}
+    if raw in symbols:
+        return symbols[raw]
+    text = re.sub(r"[^A-Za-z]", "", raw).upper()
     if text in symbols:
         return symbols[text]
     return text[:3]
