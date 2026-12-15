@@ -1,5 +1,7 @@
 # ecommerce-sku-intel
 
+[![CI](https://github.com/IverSantigoRinconPrada/ecommerce-sku-intel/actions/workflows/ci.yml/badge.svg)](https://github.com/IverSantigoRinconPrada/ecommerce-sku-intel/actions/workflows/ci.yml)
+
 > Competitive-intelligence CLI for e-commerce catalogs (Shopify, WooCommerce and VTEX) built with Python, Pandas and SQLite.
 
 `ecommerce-sku-intel` extracts **public** catalogs from competing stores, normalizes
