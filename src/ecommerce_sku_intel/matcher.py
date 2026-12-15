@@ -109,13 +109,33 @@ def normalize_currency(value: object, default: str = "") -> str:
 
 
 def normalize_price(value: object) -> float | None:
-    """Parse prices given as numbers or localized strings (``$1.299,99``)."""
+    """Parse prices given as numbers or localized strings (``$1.299,99``).
+
+    Deterministic separator heuristic (after stripping currency symbols and
+    whitespace):
+
+    * Both ``,`` and ``.`` present: the *last* separator is the decimal
+      separator (``$1,299.99`` / ``1.299,99`` -> ``1299.99``).
+    * Only one separator kind present and the text fully matches
+      ``\\d{1,3}([.,]\\d{3})+`` (e.g. Colombian ``$ 149.900``,
+      ``1,299``, ``1.299.900``): separators are *thousands* separators and
+      are removed (``149900``, ``1299``, ``1299900``).
+    * Otherwise the single separator is decimal (``12,34`` -> ``12.34``,
+      ``1299.99`` -> ``1299.99``).
+
+    Empty strings, non-numeric text (e.g. ``"Agotado"``), ``None``/NaN and
+    non-positive values yield ``None``. The thousands heuristic is a
+    deliberate trade-off: a lone ``1.234`` reads as 1234, not 1.234.
+    """
     if value is None or (isinstance(value, float) and pd.isna(value)):
+        return None
+    if isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
         price = float(value)
         return price if price > 0 else None
     text = str(value).strip().replace("$", "").replace("€", "").strip()
+    text = re.sub(r"\s+", "", text)
     if not text:
         return None
     if "," in text and "." in text:
@@ -124,8 +144,12 @@ def normalize_price(value: object) -> float | None:
             text = text.replace(".", "").replace(",", ".")
         else:
             text = text.replace(",", "")
-    elif "," in text:
-        text = text.replace(",", ".")
+    elif "," in text or "." in text:
+        sep = "," if "," in text else "."
+        if re.fullmatch(rf"\d{{1,3}}({re.escape(sep)}\d{{3}})+", text):
+            text = text.replace(sep, "")
+        else:
+            text = text.replace(sep, ".")
     try:
         price = float(text)
     except ValueError:

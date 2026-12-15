@@ -138,29 +138,37 @@ def parse_shopify_products(payload: dict, store: StoreConfig) -> list[dict]:
     records = []
     products = payload.get("products", []) if isinstance(payload, dict) else payload
     for product in products or []:
+        if not isinstance(product, dict):
+            continue
         variants = product.get("variants") or [{}]
         for variant in variants:
+            if not isinstance(variant, dict):
+                variant = {}
             records.append(_base_record(
                 store,
                 external_id=str(variant.get("id") or product.get("id") or ""),
-                title=product.get("title", ""),
-                sku=variant.get("sku", ""),
-                mpn=variant.get("mpn", ""),  # Shopify public API exposes no MPN; barcode is the GTIN
-                ean=variant.get("barcode", ""),
-                brand=product.get("vendor", ""),
+                title=product.get("title") or "",
+                sku=variant.get("sku") or "",
+                mpn=variant.get("mpn") or "",  # Shopify public API exposes no MPN; barcode is the GTIN
+                ean=variant.get("barcode") or "",
+                brand=product.get("vendor") or "",
                 price=variant.get("price"),
                 compare_at_price=variant.get("compare_at_price"),
                 in_stock=bool(variant.get("available", False)),
-                url=f"{store.base_url}/products/{product.get('handle', '')}".rstrip("/"),
+                url=f"{store.base_url}/products/{product.get('handle') or ''}".rstrip("/"),
             ))
     return records
 
 
 def _woo_attribute(attrs, names) -> str:
     for attr in attrs or []:
-        attr_name = str(attr.get("name", "")).strip().lower()
+        if not isinstance(attr, dict):
+            continue
+        attr_name = str(attr.get("name") or "").strip().lower()
         if attr_name in names:
             options = attr.get("options") or []
+            if isinstance(options, str):
+                return options
             return str(options[0]) if options else str(attr.get("value", "") or "")
     return ""
 
@@ -173,7 +181,14 @@ def parse_wc_products(payload, store: StoreConfig) -> list[dict]:
     """
     records = []
     for product in payload or []:
-        minor = int(product.get("currency_minor_unit", 2) or 2)
+        if not isinstance(product, dict):
+            continue
+        try:
+            minor = int(product.get("currency_minor_unit", 2) or 2)
+        except (TypeError, ValueError):
+            minor = 2
+        if not 0 <= minor <= 6:
+            minor = 2
 
         def money(value):
             if value is None or value == "":
@@ -189,10 +204,10 @@ def parse_wc_products(payload, store: StoreConfig) -> list[dict]:
         brand = _woo_attribute(attrs, {"brand", "marca"}) or str(product.get("brand", "") or "")
         records.append(_base_record(
             store,
-            external_id=str(product.get("id", "")),
-            title=product.get("name", ""),
-            sku=product.get("sku", ""),
-            mpn=mpn or product.get("sku", ""),
+            external_id=str(product.get("id") or ""),
+            title=product.get("name") or "",
+            sku=product.get("sku") or "",
+            mpn=mpn or product.get("sku") or "",
             ean=ean,
             brand=brand,
             price=money(product.get("price")),
@@ -205,42 +220,64 @@ def parse_wc_products(payload, store: StoreConfig) -> list[dict]:
 
 
 def _vtex_first_seller(item: dict) -> dict:
-    sellers = item.get("sellers") or []
-    if not sellers:
+    if not isinstance(item, dict):
         return {}
-    offers = [s.get("commertialOffer") or s.get("commercialOffer") or {} for s in sellers]
-    priced = [o for o in offers if o.get("AvailableQuantity", 0) and o.get("Price")]
-    chosen = (priced or offers)[0]
-    return chosen
+    sellers = item.get("sellers") or []
+    offers = []
+    for seller in sellers:
+        if not isinstance(seller, dict):
+            offers.append({})
+            continue
+        offers.append(seller.get("commertialOffer") or seller.get("commercialOffer") or {})
+    priced = [
+        o for o in offers
+        if isinstance(o, dict) and o.get("AvailableQuantity", 0) and o.get("Price")
+    ]
+    chosen = (priced or offers or [{}])[0]
+    return chosen if isinstance(chosen, dict) else {}
 
 
 def parse_vtex_products(payload, store: StoreConfig) -> list[dict]:
     """Flatten a VTEX catalog search payload (one row per SKU/item)."""
     records = []
     for product in payload or []:
+        if not isinstance(product, dict):
+            continue
         items = product.get("items") or [{}]
         for item in items:
+            if not isinstance(item, dict):
+                item = {}
             offer = _vtex_first_seller(item)
             ean = str(item.get("ean") or "")
-            mpn = str(product.get("productReferenceCode") or item.get("referenceId", "") or "")
-            ref_ids = item.get("referenceId") or []
+            mpn = str(product.get("productReferenceCode") or "")
+            ref_ids = item.get("referenceId")
+            if not mpn and isinstance(ref_ids, str):
+                mpn = ref_ids
+            if isinstance(ref_ids, dict):
+                ref_ids = [ref_ids]
             if isinstance(ref_ids, list):
                 for ref in ref_ids:
-                    if str(ref.get("KeyName", "")).lower() in {"refid", "mpn", "reference"}:
+                    if not isinstance(ref, dict):
+                        continue
+                    if str(ref.get("KeyName") or "").lower() in {"refid", "mpn", "reference"}:
                         mpn = str(ref.get("Value") or mpn)
                         break
+            try:
+                quantity = int(offer.get("AvailableQuantity", 0) or 0)
+            except (TypeError, ValueError):
+                quantity = 0
             records.append(_base_record(
                 store,
                 external_id=str(item.get("itemId") or product.get("productId") or ""),
-                title=product.get("productName", ""),
+                title=product.get("productName") or "",
                 sku=str(item.get("itemId") or ""),
                 mpn=mpn,
                 ean=ean,
-                brand=product.get("brand", ""),
+                brand=product.get("brand") or "",
                 price=offer.get("Price"),
                 compare_at_price=offer.get("ListPrice"),
-                in_stock=int(offer.get("AvailableQuantity", 0) or 0) > 0,
-                url=f"{store.base_url}/{product.get('linkText', '')}".rstrip("/") if product.get("linkText") else store.base_url,
+                in_stock=quantity > 0,
+                url=f"{store.base_url}/{product.get('linkText')}".rstrip("/") if product.get("linkText") else store.base_url,
             ))
     return records
 

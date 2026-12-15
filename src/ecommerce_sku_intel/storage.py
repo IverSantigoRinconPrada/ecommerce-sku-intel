@@ -67,9 +67,10 @@ class SKUIntelStorage:
         self.db_path = Path(db_path)
         if self.db_path.parent and str(self.db_path.parent) != "":
             self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self._conn = sqlite3.connect(str(self.db_path))
+        self._conn = sqlite3.connect(str(self.db_path), timeout=30)
         self._conn.row_factory = sqlite3.Row
         self._conn.execute("PRAGMA foreign_keys = ON")
+        self._conn.execute("PRAGMA busy_timeout = 30000")
         self._conn.executescript(SCHEMA)
         self._conn.commit()
 
